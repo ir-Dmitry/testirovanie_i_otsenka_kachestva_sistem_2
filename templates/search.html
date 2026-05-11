@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Поиск: {{ user.username }}</title>
+    <style>
+        .toast { position: fixed; top: 20px; right: 20px; padding: 15px; background: #333; color: #fff; border-radius: 5px; animation: fadeout 3s forwards; }
+        @keyframes fadeout { from { opacity: 1; } to { opacity: 0; } }
+        .success { background: #4CAF50; }
+        .error { background: #f44336; }
+    </style>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>🔍 Поиск в дикой природе</h1>
+    <p>Игрок: <b>{{ user.username }}</b></p>
+    
+    <!-- Toast уведомления -->
+    {% if toast %}
+    <div class="toast {% if '✅' in toast %}success{% else %}error{% endif %}">{{ toast }}</div>
+    {% endif %}
+
+    <div class="btn-group">
+        <form method="post" action="/search/action" style="display:inline">
+            <button type="submit" style="font-size: 1.2em; padding: 10px 20px;">🔍 Искать встречу</button>
+        </form>
+    </div>
+    <hr>
+    
+    {% if encounter %}
+        {% if encounter.type == 'monster' %}
+            <h2>👾 Дикий монстр!</h2>
+            <p>Вы встретили: <b>{{ encounter.template.name }}</b></p>
+            <ul>
+                <li>HP: {{ encounter.template.base_hp }}</li>
+                <li>Атака: {{ encounter.template.base_attack }}</li>
+                <li>Шанс поимки: {{ (encounter.template.catch_rate * 100)|round }}%</li>
+            </ul>
+            
+            <form method="post" action="/search/catch">
+                <input type="hidden" name="template_id" value="{{ encounter.template.id }}">
+                <label>Кличка: <input type="text" name="nickname" placeholder="Имя монстра"></label>
+                <button type="submit">🎣 Поймать!</button>
+            </form>
+            
+        {% elif encounter.type == 'item' %}
+            <h2>🎒 Найден предмет!</h2>
+            <p>Вы нашли: <b>{{ encounter.template.name }}</b></p>
+            <p>{{ encounter.template.description }}</p>
+            
+            <form method="post" action="/search/pickup-item">
+                <input type="hidden" name="template_id" value="{{ encounter.template.id }}">
+                <button type="submit">✋ Подобрать</button>
+            </form>
+        {% endif %}
+    {% else %}
+        <p>Нажмите кнопку ниже, чтобы начать поиск...</p>
+    {% endif %}
+
+    <hr>
+    <nav style="margin-top: 20px;">
+        <a href="/monsters/{{ user.id }}">Мои монстры</a> | 
+        <a href="/inventory">Инвентарь</a> |
+        <a href="/logout">Выйти</a>
+    </nav>
+</body>
+</html>

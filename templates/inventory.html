@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Инвентарь: {{ user.username }}</title>
+    <style>
+        .toast { position: fixed; top: 20px; right: 20px; padding: 15px; background: #333; color: #fff; border-radius: 5px; animation: fadeout 3s forwards; }
+        @keyframes fadeout { from { opacity: 1; } to { opacity: 0; } }
+        .success { background: #4CAF50; }
+        .error { background: #f44336; }
+    </style>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>🎒 Инвентарь игрока: {{ user.username }}</h1>
+    
+    {% if toast %}
+    <div class="toast {% if '✅' in toast %}success{% else %}error{% endif %}">{{ toast }}</div>
+    {% endif %}
+
+    <hr>
+    <h3>Ваши предметы:</h3>
+    {% if items %}
+        <table border="1" cellpadding="10">
+            <tr><th>ID</th><th>Название</th><th>Действие</th></tr>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.name }}</td>
+                <td>
+                    <form method="post" action="/inventory/{{ item.id }}/use/" style="display:inline">
+                        <button type="submit" onclick="return confirm('Использовать предмет?')">✨ Использовать</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Инвентарь пуст.</p>
+    {% endif %}
+
+    <hr>
+    <nav>
+        <a href="/search">Назад</a>
+    </nav>
+</body>
+</html>

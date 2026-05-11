@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+pymysql
+mysql-connector-python
+sqlean
+pytest
+pytest-cov

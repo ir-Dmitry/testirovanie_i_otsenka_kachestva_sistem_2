@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>🎮 Monster Tracker</h1>
+    
+    {% if error %}
+    <div style="color: red; background: #ffe6e6; padding: 10px; margin: 10px 0;">{{ error }}</div>
+    {% endif %}
+    
+    <h3>Вход</h3>
+    <form method="post" action="/login">
+        <input type="text" name="username" placeholder="Логин" required><br><br>
+        <input type="password" name="password" placeholder="Пароль" required><br><br>
+        <button type="submit">Войти</button>
+    </form>
+    
+    <hr>
+    
+    <h3>Регистрация</h3>
+    <form method="post" action="/register">
+        <input type="text" name="username" placeholder="Придумайте логин" required><br><br>
+        <input type="password" name="password" placeholder="Придумайте пароль" required><br><br>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+</body>
+</html>

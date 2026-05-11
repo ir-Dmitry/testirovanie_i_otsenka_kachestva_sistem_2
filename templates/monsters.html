@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Монстры {{ user.username }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>👾 Монстры игрока: {{ user.username }}</h1>
+    <hr>
+    
+    {% if monsters %}
+    <table border="1" cellpadding="10">
+        <tr><th>ID</th><th>Кличка</th><th>HP</th><th>ATK</th><th>DFS</th><th>Lvl</th><th>Действия</th></tr>
+        {% for m in monsters %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.nickname }}</td>
+            <td>{{ m.current_hp }}</td>
+            <td>{{ m.current_atk }}</td>
+            <td>{{ m.current_dfs }}</td>
+            <td>{{ m.level }}</td>
+            <td>
+                <form method="post" action="/monsters/{{ m.id }}/level-up/" style="display:inline">
+                    <button type="submit">⬆️</button>
+                </form>
+                <form method="post" action="/monsters/{{ m.id }}/rename/" style="display:inline"  onsubmit="return confirm('Уверены что хотите переименовать?')">
+                    <input type="text" name="new_name" placeholder="Имя" size="8" required>
+                    <button type="submit">✏️</button>
+                </form>
+                <form method="post" action="/monsters/{{ m.id }}/release/" style="display:inline" onsubmit="return confirm('Уверены что хотите отпустить?')">
+                    <button type="submit" style="color:red">🗑️</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Нет монстров.</p>
+    {% endif %}
+
+    <hr>
+    <nav>
+        <a href="/search">Назад</a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Monster Tracker</title></head>
+<body>
+    <h1>🎮 Monster Tracker</h1>
+    
+    <h3>Создать нового игрока:</h3>
+    <form method="post" action="/users/create">
+        <input type="text" name="username" placeholder="Имя игрока" required>
+        <button type="submit">Создать</button>
+    </form>
+
+    <h3>Список игроков:</h3>
+    <ul>
+        {% for user in users %}
+        <li>
+            <b>{{ user.username }}</b> (ID: {{ user.id }})<br>
+            <a href="/search/{{ user.id }}">[Поиск]</a>
+            <a href="/monsters/{{ user.id }}">[Монстры]</a>
+            <a href="/inventory/{{ user.id }}">[Инвентарь]</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
